@@ -17,7 +17,7 @@ The sequence being finished.
 The callback for the next time the sequence finishes.
 
 # EndThen([ISequence](ISequence), Action)
-Adds a one time listener to the [OnFinished](ISequence#onfinished) event of the sequence then [ends](#end) the sequence.
+[Adds a one time listener](listennextfinishedcallbackisequence-action) to the [OnFinished](ISequence#onfinished) event of the sequence then [ends](#end) the sequence.
 
 `public static void EndThen(this ISequence sequence, Action onEnd)`
 
@@ -31,10 +31,50 @@ The sequence being finished.
 
 The callback for when the sequence finishes.
 
-# method
-desc
-`code`
+# BeginChained([ISequence](ISequence))
+[Begins](#begin) a sequence and returns itself, allowing for method chaining.
 
-# method
-desc
-`code`
+`public static T BeginChained<T>(this T sequence) where T : ISequence`
+
+## Parameters
+
+> sequence => T; where T is an implementation of an [ISequence](ISequence)
+
+The sequence that the [Begin()](#begin) method is being called.
+
+## Returns
+The sequence [passed to the method](parameters-2)
+
+## Examples
+
+```csharp
+//Begins the sequence and immediately ends (pseudocode)
+ISequence sequence = new Sequence(); //substitute any ISequence implementation
+sequence.BeginChained().End();
+```
+
+# AddFinishedCallback([ISequence](ISequence), Action callback)
+Adds a listener to the [OnFinished](#onfinished) event of the sequence and returns itself, allowing for method chaining.
+
+`public static T AddFinishedCallback(this T sequence, Action callback) where T : ISequence`
+
+## Parameters
+
+> sequence => T; where T is an implementation of an [ISequence](ISequence)
+
+The sequence that the [OnFinished](#onfinished) callback is being subscribed to.
+
+> callback => Action
+
+The callback being registered.
+
+## Returns
+The sequence [passed to the method](parameters-3)
+
+## Examples
+
+```csharp
+//Adds a listener to the sequence and begins the sequence (pseudocode)
+ISequence sequence = new Sequence(); //substitute any ISequence implementation
+sequence.AddFinishedCallback(()=>Console.WriteLine("Sequence finished.")).Begin().
+```
