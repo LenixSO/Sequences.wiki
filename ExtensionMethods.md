@@ -1,7 +1,7 @@
 # Description
 Extension methods for the [ISequence interface](ISequence) and its implementations.
 
-# ListenNextFinishedCallback([ISequence](ISequence), Action) {#listennextfinishedcallback}
+# ListenNextFinishedCallback([ISequence](ISequence), Action)
 Adds a one time listener to the [OnFinished](ISequence#onfinished) event of the sequence.
 
 `public static void ListenNextFinishedCallback(this ISequence sequence, Action callback)`
@@ -17,7 +17,7 @@ The sequence being finished.
 The callback for the next time the sequence finishes.
 
 # EndThen([ISequence](ISequence), Action)
-[Adds a one time listener](#listennextfinishedcallback) to the [OnFinished](ISequence#onfinished) event of the sequence then [ends](ISequence#end) the sequence.
+[Adds a one time listener](#listennextfinishedcallbackisequence-action) to the [OnFinished](ISequence#onfinished) event of the sequence then [ends](ISequence#end) the sequence.
 
 `public static void EndThen(this ISequence sequence, Action onEnd)`
 
@@ -43,7 +43,7 @@ The callback for when the sequence finishes.
 The sequence that the [Begin()](ISequence#begin) method is being called.
 
 ## Returns
-The sequence [passed to the method](parameters-2)
+The sequence [passed to the method](#parameters-2)
 
 ## Examples
 
@@ -69,7 +69,7 @@ The sequence that the [OnFinished](ISequence#onfinished) callback is being subsc
 The callback being registered.
 
 ## Returns
-The sequence [passed to the method](parameters-3)
+The sequence [passed to the method](#parameters-3)
 
 ## Examples
 
