@@ -12,7 +12,7 @@ A interface que define uma sequência de ações que podem ser iniciadas e termi
 
 | Método | Descrição |
 | :----- | :-------- |
-| Begin() | Inicia a sequência.  |
+| [Begin()](#begin) | Inicia a sequência.  |
 | End()   |Termina a sequência. |
 
 # Detalhes
