@@ -1,40 +1,58 @@
-# Descrição
-A interface que define uma sequência de ações que podem ser iniciadas e terminadas manualmente.
+# Description
+Represents a sequence of events that can be started and ended manually.
 
-# Parâmetros
-## Eventos
+# Parameters
+## Fields
 
-| Evento | Descrição |
+| Field | Description |
 | :----- | :-------- |
-| [OnFinished](#onfinished) | Evento chamado quando a sequência chega ao fim. |
+| [name](#name) | The name of the sequence. |
+| [running](#running) | Is the sequence currently running? |
 
-## Métodos
+## Events
 
-| Método | Descrição |
+| Event | Description |
 | :----- | :-------- |
-| [Begin()](#begin) | Inicia a sequência.  |
-| [End()](#end)   |Termina a sequência. |
+| [OnFinished](#onfinished) | Event triggered when the sequence finishes. |
 
-# Detalhes
-## Eventos
+## Methods
+
+| Method | Description |
+| :----- | :-------- |
+| [Begin()](#begin) | Begins the sequence.  |
+| [End()](#end)   | Forcefully ends the sequence, bypassing the normal finish procedure. |
+
+# Details
+## Fields
+### name
+The name of the sequence.
+
+`public string name { get; set; }`
+
+### running
+A flag that indicates if the sequence is currently running or not; i.e. if the [Begin()](#begin) method has been called and [OnFinished](#onfinished) event hasn't been invoked since last Begin() call.
+
+`public bool running { get; }`
+
+## Events
 ### OnFinished
-Chamado quando o ISequence finalizar todas as suas operações após Begin() ser chamado.
+Triggered when this sequence finish its operations.
 
 `public event Action OnFinished;`
 
 #### Observações
-Esse evento pode ser chamado tanto após um tempo depois do Begin() ser chamado ou apenas após o End() ser chamado. Isso vai depender da implementação.
+This event can be called either automatically some time after [Begin()](#begin) was called or only after [End()](#end) is called, depending on the implementation.
 
-## Métodos
+## Methods
 ### Begin()
-Inicia as operações do ISequence.
+Begins the sequence operations.
 
 `public void Begin();`
 
 ### End()
-Marca o ISequence para a finalização de suas operações. 
+Ends the sequence operations.
 
 `public void End()`
 
-#### Observações
-Dependendo da implementação, essa função pode não terminar as operações imediatamente, então é mais seguro ouvir o evento OnFinished para qualquer função que precise ser executada após a finalização do ISequence.
+#### Remarks
+Whether the sequence operations ends immediately or some time after this method is called depends on the implementation; if you want to do something only after the sequence ends, it is safer to subscribe to the [OnFinished](#onfinished) event.
