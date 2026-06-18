@@ -6,14 +6,14 @@ A interface que define uma sequência de ações que podem ser iniciadas e termi
 
 | Evento | Descrição |
 | :----- | :-------- |
-| OnFinished | Evento chamado quando a sequência chega ao fim. |
+| [OnFinished](#onfinished) | Evento chamado quando a sequência chega ao fim. |
 
 ## Métodos
 
 | Método | Descrição |
 | :----- | :-------- |
 | [Begin()](#begin) | Inicia a sequência.  |
-| End()   |Termina a sequência. |
+| [End()](#end)   |Termina a sequência. |
 
 # Detalhes
 ## Eventos
