@@ -1,7 +1,7 @@
 # Description
 Extension methods for the [ISequence interface](ISequence) and its implementations.
 
-# ListenNextFinishedCallback([ISequence](ISequence), Action)
+# ListenNextFinishedCallback([ISequence](ISequence), Action) {#listennextfinishedcallback}
 Adds a one time listener to the [OnFinished](ISequence#onfinished) event of the sequence.
 
 `public static void ListenNextFinishedCallback(this ISequence sequence, Action callback)`
@@ -17,7 +17,7 @@ The sequence being finished.
 The callback for the next time the sequence finishes.
 
 # EndThen([ISequence](ISequence), Action)
-[Adds a one time listener](listennextfinishedcallbackisequence-action) to the [OnFinished](ISequence#onfinished) event of the sequence then [ends](#end) the sequence.
+[Adds a one time listener](#listennextfinishedcallback) to the [OnFinished](ISequence#onfinished) event of the sequence then [ends](ISequence#end) the sequence.
 
 `public static void EndThen(this ISequence sequence, Action onEnd)`
 
@@ -32,7 +32,7 @@ The sequence being finished.
 The callback for when the sequence finishes.
 
 # BeginChained([ISequence](ISequence))
-[Begins](#begin) a sequence and returns itself, allowing for method chaining.
+[Begins](ISequence#begin) a sequence and returns itself, allowing for method chaining.
 
 `public static T BeginChained<T>(this T sequence) where T : ISequence`
 
@@ -40,7 +40,7 @@ The callback for when the sequence finishes.
 
 > sequence => T; where T is an implementation of an [ISequence](ISequence)
 
-The sequence that the [Begin()](#begin) method is being called.
+The sequence that the [Begin()](ISequence#begin) method is being called.
 
 ## Returns
 The sequence [passed to the method](parameters-2)
@@ -54,7 +54,7 @@ sequence.BeginChained().End();
 ```
 
 # AddFinishedCallback([ISequence](ISequence), Action callback)
-Adds a listener to the [OnFinished](#onfinished) event of the sequence and returns itself, allowing for method chaining.
+Adds a listener to the [OnFinished](ISequence#onfinished) event of the sequence and returns itself, allowing for method chaining.
 
 `public static T AddFinishedCallback(this T sequence, Action callback) where T : ISequence`
 
@@ -62,7 +62,7 @@ Adds a listener to the [OnFinished](#onfinished) event of the sequence and retur
 
 > sequence => T; where T is an implementation of an [ISequence](ISequence)
 
-The sequence that the [OnFinished](#onfinished) callback is being subscribed to.
+The sequence that the [OnFinished](ISequence#onfinished) callback is being subscribed to.
 
 > callback => Action
 
