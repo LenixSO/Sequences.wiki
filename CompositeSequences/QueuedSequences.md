@@ -1,5 +1,7 @@
-# Descrição
-Gerencia uma lista de (), permitindo adicionar ou inserir sequences para execução em ordem.
+*Implements [ISequence](ISequence)*
+
+# Description
+Manages a list of [ISequences](ISequence), running them in sequence and triggering the [OnFinished](ISequence#onfinished) callback when all of them finished.
 # Parâmetros
 ## Propriedades
 
