@@ -25,7 +25,7 @@ Manages a list of [ISequences](ISequence), running them one after the other and 
 
 | Event | Description |
 | :- | :- |
-| [OnSequenceChanged](#onsequencechanged) | Event triggered when the *currentsequence* changes. |
+| [OnSequenceChanged](#onsequencechanged) | Event triggered when the *currentSequence* changes. |
 | [OnFinished](#onfinished) | Event triggered when the sequence finishes. |
 
 ## Methods
@@ -38,8 +38,8 @@ Manages a list of [ISequences](ISequence), running them one after the other and 
 | [RemoveAt](#removeatint) | Removes a [ISequence](ISequence) at a specific index in the sequence list. |
 | [Clear()](#clear) | Removes all [ISequences](ISequence) in the list. |
 | [Contains(ISequence)](#containsisequence) | Checks if a specific [ISequence](ISequence) exists in the sequence list. |
-| [IndexOf(ISequence)](#indexofisequence) | Returns the zero-based index of the first occurence of the specified [ISequence](ISequence) in the sequence list. |
-| [LastIndexOf(ISequence)](#lastindexofisequence) | Returns the zero-based index of the last occurence of the specified [ISequence](ISequence) in the sequence list. |
+| [IndexOf(ISequence)](#indexofisequence) | Returns the zero-based index of the first occurrence of the specified [ISequence](ISequence) in the sequence list. |
+| [LastIndexOf(ISequence)](#lastindexofisequence) | Returns the zero-based index of the last occurrence of the specified [ISequence](ISequence) in the sequence list. |
 | [Begin()](#begin) | Begins the sequence. |
 | [End()](#end) | Forcefully ends the sequence, bypassing its normal finish procedure. |
 | [EndCurrent()](#endcurrent) | Forcefully ends the [current sequence](#currentsequence), bypassing its normal finish procedure. |
@@ -51,7 +51,7 @@ Initializes a new instance with the specified sequences.
 
 `public QueuedSequences(params ISequence[] sequences)`
 
-## Propriedades
+## Properties
 ### name
 The name of the sequence.
 
@@ -65,31 +65,28 @@ A flag that indicates if the sequence is currently running or not; i.e. if the [
 ### count
 The current amount of [ISequence](ISequence) it contains.
 
-```
-public int count { get; }
-```
+`public int count { get; }`
 
 ### currentSequence
 The currently running [ISequence](ISequence).
-```
-public ISequence currentSequence { get; }
-```
+
+`public ISequence currentSequence { get; }`
 
 #### Remarks
 If [running](#running) is *false*, it will point to the first [ISequence](ISequence) of the list.
 
 If there's no [ISequence](ISequence) on the list, it will return null.
  
-## Eventos
+## Events
 ### OnSequenceChanged
-Event triggered when the [currentsequence](#currentsequence) changes.
+Event triggered when the [currentSequence](#currentsequence) changes.
 
 ```
 public event Action OnSequenceChanged;
 ```
 
 #### Remarks
-The event is triggered immediately when the [Begin()](#begin) method is called, even though the [currentSequence](#currentsequence) haven't changed.
+The event is triggered immediately when the [Begin()](#begin) method is called, even though the [currentSequence](#currentsequence) hasn't changed.
 
 ### OnFinished
 Event triggered after the last [ISequence](ISequence) of the list has triggered its [OnFinished](ISequence#onfinished) event.
@@ -113,7 +110,7 @@ public QueuedSequences Add(ISequence sequence)
 The sequence being added to the list.
  
 #### Returns
-The QueuedSequence in which the sequence has been added.
+The QueuedSequences in which the sequence has been added.
  
 ### InsertAfter(ISequence, ISequence)
 Insert a [ISequence](ISequence) directly after a target [ISequence](ISequence).
@@ -121,6 +118,7 @@ Insert a [ISequence](ISequence) directly after a target [ISequence](ISequence).
 ```
 public void InsertAfter(ISequence sequence, ISequence afterSequence)
 ```
+
 #### Parameters
 
 > sequence => [ISequence](ISequence)
@@ -136,11 +134,11 @@ If the *afterSequence* is not on the list, the *sequence* will be added to the e
 
 If this sequence is [running](#running) and the *afterSequence* has already been finished, the inserted *sequence* will not be executed.
  
-### InsertSequence(int, ISequence)
+### Insert(int, ISequence)
 Insert a [ISequence](ISequence) at a specific index in the sequence list.
 
 ```
-public void InsertSequence(int id, ISequence sequence)
+public void Insert(int id, ISequence sequence)
 ```
 
 #### Parameters
@@ -158,7 +156,8 @@ Removes all [ISequences](ISequence) in the list.
 
 `public void Clear();`
 
-### Contains(ISequence) Checks if a specific [ISequence](ISequence) exists in the sequence list.
+### Contains(ISequence)
+Checks if a specific [ISequence](ISequence) exists in the sequence list.
 
 ```
 public bool Contains(ISequence sequence)
@@ -174,7 +173,7 @@ The [ISequence](ISequence) being verified.
 Returns true if the [ISequence](ISequence) exists on the list, and false if it doesn't.
 
 ### IndexOf(ISequence)
-Returns the zero-based index of the first occurence of the specified [ISequence](ISequence) in the sequence list.
+Returns the zero-based index of the first occurrence of the specified [ISequence](ISequence) in the sequence list.
 
 ```
 public int IndexOf(ISequence sequence)
@@ -190,7 +189,7 @@ The [ISequence](ISequence) being verified.
 The zero-based index of the first occurrence of the *sequence* if found; otherwise, -1.
 
 ### LastIndexOf(ISequence)
-Returns the zero-based index of the last occurence of the specified [ISequence](ISequence) in the sequence list.
+Returns the zero-based index of the last occurrence of the specified [ISequence](ISequence) in the sequence list.
 
 ```
 public int LastIndexOf(ISequence sequence)
@@ -204,12 +203,6 @@ The [ISequence](ISequence) being verified.
 #### Returns
 The zero-based index of the last occurrence of the *sequence* if found; otherwise, -1.
 
-### Clear()
-Removes all [ISequences](ISequence) in the list.
-
-```
-public void Clear()
-```
 
 ### Begin()
 Begins the first sequence, and every subsequent [ISequence](ISequence) on the list after the previous one finishes.
@@ -224,14 +217,14 @@ If [running](#running) is true, nothing happens.
 If there's no [ISequence](ISequence) on the list, [OnFinished](#onfinished) callback is triggered immediately.
 
 ### End()
-Calls the [End()](ISequence#end) method of the [currentSequence](#currentSequence) and every following [ISequence](ISequence) on the list as soon as they begin.
+Calls the [End()](ISequence#end) method of the [currentSequence](#currentsequence) and every following [ISequence](ISequence) on the list as soon as they begin.
 
 ```
 public void End();
 ```
 
 ### EndCurrent()
-Calls the [End()](ISequence#end) method on the [currentSequence](#currentSequence).
+Calls the [End()](ISequence#end) method on the [currentSequence](#currentsequence).
 
 ```
 public void EndCurrent()
