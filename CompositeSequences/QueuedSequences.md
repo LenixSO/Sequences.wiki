@@ -1,7 +1,7 @@
 *Implements [ISequence](ISequence)*
 
 # Description
-Manages a list of [ISequences](ISequence), running them one after the other and triggering the [OnFinished](ISequence#onfinished) callback when all of them finished.
+Manages a list of [ISequences](ISequence), running them one after the other and triggering the [OnFinished](#onfinished) callback when all of them finished.
 
 # Parameters
 ## Constructors
@@ -9,7 +9,6 @@ Manages a list of [ISequences](ISequence), running them one after the other and 
 | Constructor | Description |
 | :- | :- |
 | [QueuedSequences(params ISequence\[\])](#queuedsequencesparams-isequence-sequences) | Initializes a new instance with the specified sequences. |
-|
 
 ## Properties
 
@@ -19,7 +18,7 @@ Manages a list of [ISequences](ISequence), running them one after the other and 
 | [running](#running) | Is the sequence currently running? |
 | [count](#count) | The current amount of [ISequence](ISequence) it contains. |
 | [currentSequence](#currentSequence) | The currently running [ISequence](ISequence). |
-| [this\[int\]](#name) | Gets or sets the [ISequence](ISequence) at the specified index. |
+| [this\[int\]](#thisint) | Gets or sets the [ISequence](ISequence) at the specified index. |
 
 ## Events
 
@@ -77,6 +76,11 @@ If [running](#running) is *false*, it will point to the first [ISequence](ISeque
 
 If there's no [ISequence](ISequence) on the list, it will return null.
  
+### this\[int\]
+Gets or sets the [ISequence](ISequence) at the specified index.
+
+`public ISequence this[int id] { get; set;}`
+
 ## Events
 ### OnSequenceChanged
 Event triggered when the [currentSequence](#currentsequence) changes.
@@ -150,6 +154,19 @@ The index in which the *sequence* is being inserted.
 > sequence => [ISequence](ISequence)
 
 The [ISequence](ISequence) being inserted into the list.
+
+### RemoveAt(int)
+Removes a [ISequence](ISequence) at a specific index in the sequence list.
+
+```
+public void RemoveAt(int index);
+```
+
+#### Parameters
+
+> index => int
+
+The index of the sequence being removed.:w
 
 ### Clear()
 Removes all [ISequences](ISequence) in the list.
