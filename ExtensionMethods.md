@@ -53,7 +53,7 @@ ISequence sequence = new Sequence(); //substitute any ISequence implementation
 sequence.BeginChained().End();
 ```
 
-# AddFinishedCallback([ISequence](ISequence), Action callback)
+# AddFinishedCallback([ISequence](ISequence), Action)
 Adds a listener to the [OnFinished](ISequence#onfinished) event of the sequence and returns itself, allowing for method chaining.
 
 `public static T AddFinishedCallback(this T sequence, Action callback) where T : ISequence`
