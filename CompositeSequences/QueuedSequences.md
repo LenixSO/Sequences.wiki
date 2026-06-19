@@ -1,171 +1,240 @@
 *Implements [ISequence](ISequence)*
 
 # Description
-Manages a list of [ISequences](ISequence), running them in sequence and triggering the [OnFinished](ISequence#onfinished) callback when all of them finished.
-# Parâmetros
+Manages a list of [ISequences](ISequence), running them one after the other and triggering the [OnFinished](ISequence#onfinished) callback when all of them finished.
+
+# Parameters
+## Constructors
+
+| Constructor | Description |
+| :- | :- |
+| [QueuedSequences(params ISequence\[\])](#queuedsequencesparams-isequence-sequences) | Initializes a new instance with the specified sequences. |
+|
+
+## Properties
+
+| Property | Description |
+| :- | :- |
+| [name](#name) | The name of the sequence. |
+| [running](#running) | Is the sequence currently running? |
+| [count](#count) | The current amount of [ISequence](ISequence) it contains. |
+| [currentSequence](#currentSequence) | The currently running [ISequence](ISequence). |
+| [this\[int\]](#name) | Gets or sets the [ISequence](ISequence) at the specified index. |
+
+## Events
+
+| Event | Description |
+| :- | :- |
+| [OnSequenceChanged](#onsequencechanged) | Event triggered when the *currentsequence* changes. |
+| [OnFinished](#onfinished) | Event triggered when the sequence finishes. |
+
+## Methods
+
+| Method | Description |
+| :- | :- |
+| [Add(ISequence)](#addisequence) | Adds a [ISequence](ISequence) to the list and returns itself, allowing for method chaining. |
+| [InsertAfter(ISequence, ISequence)](#insertafterisequence-isequence) | Insert a [ISequence](ISequence) directly after a target sequence. |
+| [Insert(int, ISequence)](#insertint-isequence) | Insert a [ISequence](ISequence) at a specific index in the sequence list. |
+| [RemoveAt](#removeatint) | Removes a [ISequence](ISequence) at a specific index in the sequence list. |
+| [Clear()](#clear) | Removes all [ISequences](ISequence) in the list. |
+| [Contains(ISequence)](#containsisequence) | Checks if a specific [ISequence](ISequence) exists in the sequence list. |
+| [IndexOf(ISequence)](#indexofisequence) | Returns the zero-based index of the first occurence of the specified [ISequence](ISequence) in the sequence list. |
+| [LastIndexOf(ISequence)](#lastindexofisequence) | Returns the zero-based index of the last occurence of the specified [ISequence](ISequence) in the sequence list. |
+| [Begin()](#begin) | Begins the sequence. |
+| [End()](#end) | Forcefully ends the sequence, bypassing its normal finish procedure. |
+| [EndCurrent()](#endcurrent) | Forcefully ends the [current sequence](#currentsequence), bypassing its normal finish procedure. |
+ 
+# Details
+## Constructors
+### QueuedSequences(params ISequence sequences)
+Initializes a new instance with the specified sequences.
+
+`public QueuedSequences(params ISequence[] sequences)`
+
 ## Propriedades
+### name
+The name of the sequence.
 
-| Propriedade         | Descrição                                                                                                                                                                                                |
-| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [currentSequence]() | O () atual (null se não existir nenhum). |
-| [running]()         | Indica se o SequenceManager está rodando                                                                                                                                                                 |
-| [sequenceCount]()   | A quantidade de () na fila.              |
+`public string name { get; set; }`
 
-## Eventos
-
-| Evento                | Descrição                                                                                                                                                                                                               |
-| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [OnSequenceChanged]() | Chamado quando a () atual mudar.                        |
-| [OnFinished]()        | Evento chamado quando o último () da fila chega ao fim. |
-## Métodos Públicos
-
-| Método                             | Descrição                                                                                                                                                                                                                                                                                                                                                                         |
-| ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Add(ISequence)]()                 | Adiciona um () à fila.                                                                                                                                                                                            |
-| [Insert(ISequence, ISequence)]()   | Insere um () diretamente após outro () escolhido. |
-| [InsertSequence(ISequence, int)]() | Insere um () em um index específico na lista.                                                                                                                                                                     |
-| [Contains(ISequence)]()            | Verifíca se o SequenceManager contém um () específico.                                                                                                                                                            |
-| [ClearSequence()]()                | Esvazia a fila de ().                                                                                                                                                                                             |
-| [Begin()]()                        | Inicia o primeiro () da fila.                                                                                                                                                                                     |
-| [End()]()                          | Chama o End() de todos os () da fila, encerrando eles em ordem.                                                                                                                                                   |
-| [EndCurrent()]()                   | Finaliza o () atual                                                                                                                                                                                               |
-| [IndexOf(ISequence)]()             | Retorna o Index da primeira instância do () no SequenceManager.                                                                                                                                                   |
-| [LastIndexOf(ISequence)]()         | Retorna o Index da última instância do () no SequenceManager.                                                                                                                                                     |
-# Detalhes
-## Propriedades
 ### running
-Indica se o SequenceManager está rodando.
+A flag that indicates if the sequence is currently running or not; i.e. if the [Begin()](#begin) method has been called and [OnFinished](#onfinished) event hasn't been invoked since last [Begin()](#begin) call.
+
+`public bool running { get; }`
+
+### count
+The current amount of [ISequence](ISequence) it contains.
+
 ```
-public bool running { get; }
+public int count { get; }
 ```
-### sequenceCount
-A quantidade de () na fila.
-```
-public int sequenceCount { get; }
-```
+
 ### currentSequence
-O () atual.
+The currently running [ISequence](ISequence).
 ```
 public ISequence currentSequence { get; }
 ```
-#### Observações
-Enquanto o [running]() for falso, a propriedade vai apontar para o primeiro () da fila.
 
-Se não houver nenhum () na fila, a propriedade retorna nulo.
+#### Remarks
+If [running](#running) is *false*, it will point to the first [ISequence](ISequence) of the list.
+
+If there's no [ISequence](ISequence) on the list, it will return null.
+ 
 ## Eventos
 ### OnSequenceChanged
-Chamado quando o [currentSequence]() muda.
+Event triggered when the [currentsequence](#currentsequence) changes.
+
 ```
 public event Action OnSequenceChanged;
 ```
-#### Observações
-O evento é chamado imediatamente ao chamar o Método [Begin()](), mesmo que o [currentSequence]() não tenha mudado.
+
+#### Remarks
+The event is triggered immediately when the [Begin()](#begin) method is called, even though the [currentSequence](#currentsequence) haven't changed.
+
 ### OnFinished
-Chamado quando o todos os () da fila forem finalizados.
+Event triggered after the last [ISequence](ISequence) of the list has triggered its [OnFinished](ISequence#onfinished) event.
+
 ```
 public event Action OnFinished;
 ```
-## Métodos
+ 
+## Methods
 ### Add(ISequence)
-Adiciona um () à fila.
-```
-public SequenceManager Add(ISequence sequence)
-```
-#### Parâmetros
-> sequence => ()
+Adds a [ISequence](ISequence) to the list and returns itself, allowing for method chaining.
 
-O () a ser adicionado a fila.
-#### Retorno
-O SequenceManager em que o () foi adicionado.
+```
+public QueuedSequences Add(ISequence sequence)
+```
+
+#### Parameters
+
+> sequence => [ISequence](ISequence)
+
+The sequence being added to the list.
+ 
+#### Returns
+The QueuedSequence in which the sequence has been added.
+ 
 ### InsertAfter(ISequence, ISequence)
-Insere um () diretamente após outro () escolhido.
+Insert a [ISequence](ISequence) directly after a target [ISequence](ISequence).
+
 ```
-public SequenceManager InsertAfter(ISequence sequence, ISequence afterSequence)
+public void InsertAfter(ISequence sequence, ISequence afterSequence)
 ```
-#### Parâmetros
-> sequence => ()
+#### Parameters
 
-O () a ser adicionado a fila.
+> sequence => [ISequence](ISequence)
 
-> afterSequence => ()
+The sequence being inserted into the list.
 
-O () que executará antes do inserido.
-#### Retorno
-O SequenceManager em que o () foi adicionado.
-#### Observações
-Se o *afterSequence* não for encontrado. o *sequence* será adicionado ao final da fila.
+> afterSequence => [ISequence](ISequence)
 
-Se o *afterSequence* já estiver passado, o *sequence* ainda será inserido, mesmo que ele não seja executado.
-### InsertSequence(ISequence, int)
-Insere um () em um index específico na lista.
+The sequence the new sequence is being inserted after.
+
+#### Remarks
+If the *afterSequence* is not on the list, the *sequence* will be added to the end of the list.
+
+If this sequence is [running](#running) and the *afterSequence* has already been finished, the inserted *sequence* will not be executed.
+ 
+### InsertSequence(int, ISequence)
+Insert a [ISequence](ISequence) at a specific index in the sequence list.
+
 ```
-public SequenceManager InsertSequence(ISequence sequence, int id)
+public void InsertSequence(int id, ISequence sequence)
 ```
-#### Parâmetros
-> sequence => ()
 
-O () a ser adicionado a fila.
+#### Parameters
 
 > id => int
 
-O index em que o *sequence* será inserido.
-#### Retorno
-O SequenceManager em que o () foi adicionado.
-### Contains(ISequence)
-Verifíca se o SequenceManager contém um () específico.
+The index in which the *sequence* is being inserted.
+
+> sequence => [ISequence](ISequence)
+
+The [ISequence](ISequence) being inserted into the list.
+
+### Clear()
+Removes all [ISequences](ISequence) in the list.
+
+`public void Clear();`
+
+### Contains(ISequence) Checks if a specific [ISequence](ISequence) exists in the sequence list.
+
 ```
 public bool Contains(ISequence sequence)
 ```
-#### Parâmetros
-> sequence => ()
 
-O () que será verificado.
-#### Retorno
-Retorna true se o SequenceManager contém o (); false se não conter.
+#### Parameters
+
+> sequence => [ISequence](ISequence)
+
+The [ISequence](ISequence) being verified.
+
+#### Returns
+Returns true if the [ISequence](ISequence) exists on the list, and false if it doesn't.
+
 ### IndexOf(ISequence)
-Retorna o Index da primeira instância do () no SequenceManager.
+Returns the zero-based index of the first occurence of the specified [ISequence](ISequence) in the sequence list.
+
 ```
 public int IndexOf(ISequence sequence)
 ```
-#### Parâmetros
-> sequence => ()
 
-O () que será verificado.
-#### Retorno
-O Index to *sequence* no SequenceManager. Caso não seja encontrado, retorna -1.
+#### Parameters
+
+> sequence => [ISequence](ISequence)
+
+The [ISequence](ISequence) being verified.
+
+#### Returns
+The zero-based index of the first occurrence of the *sequence* if found; otherwise, -1.
+
 ### LastIndexOf(ISequence)
-Retorna o Index da última instância do () no SequenceManager.
+Returns the zero-based index of the last occurence of the specified [ISequence](ISequence) in the sequence list.
+
 ```
 public int LastIndexOf(ISequence sequence)
 ```
-#### Parâmetros
-> sequence => ()
+#### Parameters
 
-O () que será verificado.
-#### Retorno
-O Index to *sequence* no SequenceManager. Caso não seja encontrado, retorna -1.
-### ClearSequence()
-Remove todos os () atualmente na fila do SequenceManager.
+> sequence => [ISequence](ISequence)
+
+The [ISequence](ISequence) being verified.
+
+#### Returns
+The zero-based index of the last occurrence of the *sequence* if found; otherwise, -1.
+
+### Clear()
+Removes all [ISequences](ISequence) in the list.
+
 ```
-public void ClearSequence()
+public void Clear()
 ```
+
 ### Begin()
-Inicia a execução dos () atualmente na fila do SequenceManager, começando pelo primeiro.
-```
-public void Begin()
-```
-#### Observações
-Se [running]() for true, o SequenceManager **Não** é iniciado novamente.
+Begins the first sequence, and every subsequent [ISequence](ISequence) on the list after the previous one finishes.
 
-Caso não exista nenhum () na fila, o SequenceManager é terminado imediatamente e [OnFinished]() é chamado.
+```
+public void Begin();
+```
+
+#### Remarks
+If [running](#running) is true, nothing happens.
+
+If there's no [ISequence](ISequence) on the list, [OnFinished](#onfinished) callback is triggered immediately.
+
 ### End()
-Termina o () atual. Todos os próximos () da fila serão imediatamente finalizados assim que se tornarem o () atual. 
+Calls the [End()](ISequence#end) method of the [currentSequence](#currentSequence) and every following [ISequence](ISequence) on the list as soon as they begin.
+
 ```
-public void End()
+public void End();
 ```
+
 ### EndCurrent()
-Termina o () atual.
+Calls the [End()](ISequence#end) method on the [currentSequence](#currentSequence).
+
 ```
 public void EndCurrent()
 ```
-## Exemplos
+ 
+  
