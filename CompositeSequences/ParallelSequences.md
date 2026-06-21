@@ -8,7 +8,7 @@ Runs multiple sequences at once and triggers [OnFinished](#onfinished) callback 
 
 | Constructor | Description |
 | :- | :- |
-| [ParallelSequenes(params ISequence\[\])](#parallelsequencesparams-isequence) | Initializes a new instance with the specified sequences. |
+| [ParallelSequences(params ISequence\[\])](#parallelsequencesparams-isequence) | Initializes a new instance with the specified sequences. |
 
 ## Properties
 
@@ -31,21 +31,21 @@ Runs multiple sequences at once and triggers [OnFinished](#onfinished) callback 
 | :- | :- |
 | [Add(ISequence)](#addisequence) | Adds a [ISequence](ISequence) to the list and returns itself, allowing for method chaining. |
 | [Remove(ISequence)](#removeisequence) | Removes a [ISequence](ISequence) from the list. |
-| [Contains(ISequence)](#containsisequence) | Checks if a specific [ISequence](ISequence) exists in the sequence list. |
+| [Contains(ISequence)](#containsisequence) | Checks if a specific [ISequence](ISequence) exists in the list. |
 | [Clear()](#clear) | Removes all [ISequences](ISequence) in the list. |
 | [Begin()](#begin) | Begins all [ISequences](ISequence) in the list. |
-| [End()](#end) | Forcefully ends all running [ISequences](ISequence) in the list, bypassing their normal finish procedure. |
+| [End()](#end) | Forcefully ends all *running* [ISequences](ISequence) in the list, bypassing their normal finish procedure. |
 
 # Details
 ## Constructors
-### ParallelSequences(params ISequence)
+### ParallelSequences(params ISequence[])
 Initializes a new instance with the specified sequences.
 
 `public ParallelSequences(params ISequence[] sequences)`
 
 #### Parameters
 
-> sequences => [ISequence](ISequence)
+> sequences => [ISequence\[\]](ISequence)
 
 The sequences being added to the list.
 
@@ -72,7 +72,7 @@ Gets or sets the [ISequence](ISequence) at the specified index.
 
 ## Events
 ### OnFinished
-Event triggered after all [ISequences](ISequence) of the list has triggered its [OnFinished](ISequence#onfinished) event.
+Event triggered after all [ISequences](ISequence) of the list have triggered their [OnFinished](ISequence#onfinished) event.
 
 ```
 public event Action OnFinished;
@@ -93,7 +93,7 @@ public ParallelSequences Add(ISequence sequence)
 The sequence being added to the list.
  
 #### Returns
-The ParallelSequences in which the sequence has been added.
+The ParallelSequences to which the sequence has been added.
  
 ### Remove(ISequence)
 Removes the specified [ISequence](ISequence) from the list.
@@ -104,7 +104,7 @@ public void Remove(ISequence sequence);
 
 #### Parameters
 
-> sequene => [ISequence](ISequence)
+> sequence => [ISequence](ISequence)
 
 The sequence being removed.
 
@@ -142,7 +142,7 @@ If [running](#running) is true, nothing happens.
 If there's no [ISequence](ISequence) on the list, [OnFinished](#onfinished) callback is triggered immediately.
 
 ### End()
-Calls the [End()](ISequence#end) method of all [ISequence](ISequence) in the list that [running](ISequence#running] is currently true.
+Calls the [End()](ISequence#end) method of all [ISequence](ISequence) in the list that [running](ISequence#running) is currently true.
 
 ```
 public void End();

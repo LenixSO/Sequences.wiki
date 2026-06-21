@@ -45,7 +45,7 @@ Manages a list of [ISequences](ISequence), running them one after the other and 
  
 # Details
 ## Constructors
-### QueuedSequences(params ISequence)
+### QueuedSequences(params ISequence[])
 Initializes a new instance with the specified sequences.
 
 `public QueuedSequences(params ISequence[] sequences)`
@@ -120,7 +120,7 @@ public QueuedSequences Add(ISequence sequence)
 The sequence being added to the list.
  
 #### Returns
-The QueuedSequences in which the sequence has been added.
+The QueuedSequences to which the sequence has been added.
  
 ### InsertAfter(ISequence, ISequence)
 Insert a [ISequence](ISequence) directly after a target [ISequence](ISequence).
