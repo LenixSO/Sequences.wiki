@@ -8,7 +8,7 @@ Manages a list of [ISequences](ISequence), running them one after the other and 
 
 | Constructor | Description |
 | :- | :- |
-| [QueuedSequences(params ISequence\[\])](#queuedsequencesparams-isequence-sequences) | Initializes a new instance with the specified sequences. |
+| [QueuedSequences(params ISequence\[\])](#queuedsequencesparams-isequence) | Initializes a new instance with the specified sequences. |
 
 ## Properties
 
@@ -34,7 +34,7 @@ Manages a list of [ISequences](ISequence), running them one after the other and 
 | [Add(ISequence)](#addisequence) | Adds a [ISequence](ISequence) to the list and returns itself, allowing for method chaining. |
 | [InsertAfter(ISequence, ISequence)](#insertafterisequence-isequence) | Insert a [ISequence](ISequence) directly after a target sequence. |
 | [Insert(int, ISequence)](#insertint-isequence) | Insert a [ISequence](ISequence) at a specific index in the sequence list. |
-| [RemoveAt](#removeatint) | Removes a [ISequence](ISequence) at a specific index in the sequence list. |
+| [RemoveAt(int)](#removeatint) | Removes a [ISequence](ISequence) at a specific index in the sequence list. |
 | [Clear()](#clear) | Removes all [ISequences](ISequence) in the list. |
 | [Contains(ISequence)](#containsisequence) | Checks if a specific [ISequence](ISequence) exists in the sequence list. |
 | [IndexOf(ISequence)](#indexofisequence) | Returns the zero-based index of the first occurrence of the specified [ISequence](ISequence) in the sequence list. |
@@ -45,10 +45,16 @@ Manages a list of [ISequences](ISequence), running them one after the other and 
  
 # Details
 ## Constructors
-### QueuedSequences(params ISequence sequences)
+### QueuedSequences(params ISequence)
 Initializes a new instance with the specified sequences.
 
 `public QueuedSequences(params ISequence[] sequences)`
+
+#### Parameters
+
+> sequences => [ISequence\[\]](ISequence)
+
+The sequences being added to the list.
 
 ## Properties
 ### name
@@ -166,7 +172,7 @@ public void RemoveAt(int index);
 
 > index => int
 
-The index of the sequence being removed.:w
+The index of the sequence being removed.
 
 ### Clear()
 Removes all [ISequences](ISequence) in the list.
@@ -220,7 +226,6 @@ The [ISequence](ISequence) being verified.
 #### Returns
 The zero-based index of the last occurrence of the *sequence* if found; otherwise, -1.
 
-
 ### Begin()
 Begins the first sequence, and every subsequent [ISequence](ISequence) on the list after the previous one finishes.
 
@@ -246,5 +251,3 @@ Calls the [End()](ISequence#end) method on the [currentSequence](#currentsequenc
 ```
 public void EndCurrent()
 ```
- 
-  

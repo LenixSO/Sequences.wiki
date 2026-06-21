@@ -1,98 +1,149 @@
-# Descrição
-A sequence que executa múltiplas outras sequences em paralelo. Esta classe gerencia um grupo de [ISequences] que são executadas simultaneamente e sinaliza quando todas as sequences do grupo foram concluídas.
-# Parâmetros
-## Eventos
+*Implements [ISequence](ISequence)*
 
-| Evento         | Descrição |
-| - | - |
-| [OnFinished]() | Evento acionado quando todas as [ISequences] em paralelo são finalizadas. |
-## Métodos
+# Description
+Runs multiple sequences at once and triggers [OnFinished](#onfinished) callback when all of them finished.
 
-| Método                     | Descrição |
-| -------------------------- | - |
-| [Add(Sequence sequence)]() | Adiciona uma [ISequence] para ser executada em paralelo com as outras. |
-| [Begin()]()                | Inicia todas as [ISequence] em paralelo.   |
-| [End()]()                  | Finaliza todas as sequences da fila.  |
-# Detalhes
-## Eventos
+# Parameters
+## Constructors
+
+| Constructor | Description |
+| :- | :- |
+| [ParallelSequenes(params ISequence\[\])](#parallelsequencesparams-isequence) | Initializes a new instance with the specified sequences. |
+
+## Properties
+
+| Property | Description |
+| :- | :- |
+| [name](#name) | The name of the sequence. |
+| [running](#running) | Is the sequence currently running? |
+| [count](#count) | The current amount of [ISequence](ISequence) it contains. |
+| [this\[int\]](#thisint) | Gets or sets the [ISequence](ISequence) at the specified index. |
+
+## Events
+
+| Event | Description |
+| :- | :- |
+| [OnFinished](#onfinished) | Event triggered when all the [sequences](ISequence) in the list are finished. |
+
+## Methods
+
+| Method | Description |
+| :- | :- |
+| [Add(ISequence)](#addisequence) | Adds a [ISequence](ISequence) to the list and returns itself, allowing for method chaining. |
+| [Remove(ISequence)](#removeisequence) | Removes a [ISequence](ISequence) from the list. |
+| [Contains(ISequence)](#containsisequence) | Checks if a specific [ISequence](ISequence) exists in the sequence list. |
+| [Clear()](#clear) | Removes all [ISequences](ISequence) in the list. |
+| [Begin()](#begin) | Begins all [ISequences](ISequence) in the list. |
+| [End()](#end) | Forcefully ends all running [ISequences](ISequence) in the list, bypassing their normal finish procedure. |
+
+# Details
+## Constructors
+### ParallelSequences(params ISequence)
+Initializes a new instance with the specified sequences.
+
+`public ParallelSequences(params ISequence[] sequences)`
+
+#### Parameters
+
+> sequences => [ISequence](ISequence)
+
+The sequences being added to the list.
+
+## Properties
+### name
+The name of the sequence.
+
+`public string name { get; set; }`
+
+### running
+A flag that indicates if the sequence is currently running or not; i.e. if the [Begin()](#begin) method has been called and [OnFinished](#onfinished) event hasn't been invoked since last [Begin()](#begin) call.
+
+`public bool running { get; }`
+
+### count
+The current amount of [ISequence](ISequence) it contains.
+
+`public int count { get; }`
+
+### this\[int\]
+Gets or sets the [ISequence](ISequence) at the specified index.
+
+`public ISequence this[int id] { get; set;}`
+
+## Events
 ### OnFinished
-Evento acionado quando todas as [ISequence] em paralelo são finalizadas.
+Event triggered after all [ISequences](ISequence) of the list has triggered its [OnFinished](ISequence#onfinished) event.
 
-```csharp
+```
 public event Action OnFinished;
 ```
-#### Observações
-Este evento é acionado apenas quando todas as [ISequence] adicionadas forem finalizadas.
 
-Se não houver sequences ou se todas já estiverem finalizadas ao chamar Begin(), o evento é acionado imediatamente.
-## Métodos
-### Add
-Adiciona uma [ISequence] para ser executada em paralelo com as outras.
+## Methods
+### Add(ISequence)
+Adds a [ISequence](ISequence) to the list and returns itself, allowing for method chaining.
 
-```csharp
+```
 public ParallelSequences Add(ISequence sequence)
 ```
-#### Parâmetros
 
-> sequence - [ISequence]
-> 
-> A sequence a ser adicionada ao grupo paralelo.
-#### Retorno
-Retorna a instância atual de ParallelSequences para encadeamento de métodos.
-#### Observações
-A sequence adicionada terá seu evento OnFinished monitorado para controlar a finalização do grupo.
-### Begin
-Inicia todas as [ISequences] em paralelo.
+#### Parameters
 
-```csharp
-public void Begin()
+> sequence => [ISequence](ISequence)
+
+The sequence being added to the list.
+ 
+#### Returns
+The ParallelSequences in which the sequence has been added.
+ 
+### Remove(ISequence)
+Removes the specified [ISequence](ISequence) from the list.
+
 ```
-#### Observações
-Se as sequences já estiverem em execução, este método não fará nada.
-
-Se não houver sequences, o evento OnFinished será acionado imediatamente.
-
-O contador de sequences restantes é reiniciado com base no número atual de sequences.
-### End
-Finaliza todas as [ISequences] da fila
-
-`public void End()`
-#### Observações
-Se as [ISequences] não estiverem em execução, este método não fará nada.
-
-Todas as sequences serão finalizadas independentemente do seu estado de conclusão.
-# Exemplos
-## Exemplo 1
-```csharp
-// Cria uma nova sequência paralela
-var parallel = new ParallelSequences();
-
-// Adiciona múltiplas sequences para execução paralela
-parallel.Add(new AnimationSequence("anim1"))
-        .Add(new AnimationSequence("anim2"))
-        .Add(new WaitSequence(2.0f));
-
-// Registra o callback para quando todas terminarem
-parallel.OnFinished += () => Console.WriteLine("Todas as sequences terminaram!");
-
-// Inicia a execução paralela
-parallel.Begin();
-
-// Para finalizar todas as sequences antes do término natural
-// parallel.End();
+public void Remove(ISequence sequence);
 ```
-## Exemplo 2
-```csharp
-// Exemplo com sequences de diferentes durações
-var parallel = new ParallelSequences();
-parallel.Add(new WaitSequence(1.0f))  // Termina após 1 segundo
-        .Add(new WaitSequence(2.0f))  // Termina após 2 segundos
-        .Add(new WaitSequence(1.5f)); // Termina após 1.5 segundos
 
-parallel.OnFinished += () => {
-    // Este callback será executado após 2 segundos (a maior duração)
-    Debug.Log("Todas as waits completadas!");
-};
+#### Parameters
 
-parallel.Begin();
+> sequene => [ISequence](ISequence)
+
+The sequence being removed.
+
+### Contains(ISequence)
+Checks if a specific [ISequence](ISequence) exists in the list.
+
+```
+public bool Contains(ISequence sequence)
+```
+
+#### Parameters
+
+> sequence => [ISequence](ISequence)
+
+The [ISequence](ISequence) being verified.
+
+#### Returns
+Returns true if the [ISequence](ISequence) exists on the list, and false if it doesn't.
+
+### Clear()
+Removes all [ISequences](ISequence) in the list.
+
+`public void Clear();`
+
+### Begin()
+Begins all the sequences in the list.
+
+```
+public void Begin();
+```
+
+#### Remarks
+If [running](#running) is true, nothing happens.
+
+If there's no [ISequence](ISequence) on the list, [OnFinished](#onfinished) callback is triggered immediately.
+
+### End()
+Calls the [End()](ISequence#end) method of all [ISequence](ISequence) in the list that [running](ISequence#running] is currently true.
+
+```
+public void End();
 ```
