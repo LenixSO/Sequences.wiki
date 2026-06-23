@@ -1,121 +1,89 @@
-Implementa: ()
-# Descrição
-Representa uma sequência que se ramifica entre duas sequências diferentes (principal e alternativa) com base em uma condição especificada. Apenas uma das sequências será executada quando iniciada.
-# Parâmetros
-## Construtores
+*Implements [ISequence](ISequence)*
 
-| Construtor                                             | Descrição                                                                                                                                         |
-| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [BranchedSequence(ISequence, ISequence, Func<bool>)]() | Inicializa uma nova instância da classe BranchedSequence com a sequência principal, sequência alternativa e condição de ramificação especificadas |
-## Eventos
+# Description
+Represents a sequence that branches between two different sequences (main and alternative) based on a specified condition. Only one of the sequences will be executed when begun.
 
-| Evento         | Descrição                                                                                  |
-| -------------- | ------------------------------------------------------------------------------------------ |
-| [OnFinished]() | Ocorre quando a sequência ramificada ativa (principal ou alternativa) termina sua execução |
-## Métodos
+# Parameters
+## Constructors
 
-| Método    | Descrição                                                                                                                                                                    |
-| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Begin]() | Inicia a execução da sequência ramificada. A condição é avaliada para determinar se deve executar a sequência principal ou alternativa, então inicia a sequência selecionada |
-| [End]()   | Finaliza a sequência ativa (se houver) e limpa os recursos                                                                                                                   |
-# Detalhes
-## Construtores
-### BranchedSequence(ISequence, ISequence, Func\<bool>)
-Inicializa uma nova instância da classe BranchedSequence com a sequência principal, sequência alternativa e condição de ramificação especificadas
+| Constructor | Description |
+| :- | :- |
+| [BranchedSequence(ISequence, ISequence, Func<bool>)](#branchedsequenceisequence-isequence-funcbool) | Initializes a new instance of the BranchedSequence class with specified main sequence, alternative sequence, and branching condition. |
 
-```csharp
-public BranchedSequence(ISequence main, ISequence alt, Func<bool> contidion)
-```
-#### Parâmetros
+## Properties
 
-> main => ISequence
+| Property | Description |
+| :- | :- |
+| [name](#name) | The name of the sequence. |
+| [running](#running) | Is the sequence currently running? |
 
-A sequência principal a ser executada se a condição for avaliada como verdadeira
+## Events
 
-> alt => ISequence
+| Event | Description |
+| :- | :- |
+| [OnFinished](#onfinished) | Event triggered when the sequence finishes. |
 
-A sequência alternativa a ser executada se a condição for avaliada como falsa
+## Methods
+
+| Method | Description |
+| :- | :- |
+| [Begin()](#begin) | Checks condition, and [begins](ISequence#begin) the main or alternative [ISequence](ISequence) depending on the result. |
+| [End()](#end) | Forcefully ends running sequence, bypassing its normal finish procedure. |
+
+# Details
+## Constructors
+### BranchedSequence(ISequence, ISequence, Func\<bool\>)
+Initializes a new instance of the BranchedSequence class with specified main sequence, alternative sequence, and branching condition.
+
+`public BranchedSequence(ISequence main, ISequence alt, Func<bool> contidion)`
+
+#### Parameters
+
+> main => [ISequence](ISequence)
+
+The [ISequence](ISequence) executed if the *condition* returns true.
+
+> alt => [ISequence](ISequence)
+
+The [ISequence](ISequence) executed if the *condition* returns false.
 
 > contidion => Func\<bool>
 
-O delegado de condição que determina qual sequência executar
-#### Observações
-A condição é avaliada no momento da chamada do método Begin
-## Eventos
-### OnFinished
-Ocorre quando a sequência ramificada ativa (principal ou alternativa) termina sua execução
+The condition delegate that determines which sequence to execute.
 
-```csharp
+#### Remarks
+The *condition* is only evaluated when [Begin()](#begin) is called.
+
+## Properties
+### name
+The name of the sequence.
+
+`public string name { get; set; }`
+
+### running
+A flag that indicates if the sequence is currently running or not; i.e. if the [Begin()](#begin) method has been called and [OnFinished](#onfinished) event hasn't been invoked since last [Begin()](#begin) call.
+
+`public bool running { get; }`
+
+## Events
+### OnFinished
+Event triggered after the running [ISequences](ISequence) have triggered their [OnFinished](ISequence#onfinished) event.
+
+```
 public event Action OnFinished;
 ```
-## Métodos
-### Begin
-Inicia a execução da sequência ramificada. A condição é avaliada para determinar se deve executar a sequência principal ou alternativa, então inicia a sequência selecionada
 
-```csharp
-public void Begin()
+## Methods
+### Begin()
+Checks condition, and [begins](ISequence#begin) the main or alternative [ISequence](ISequence) depending on the result.
+
 ```
-#### Observações
-Caso a função fornecida seja nula, a sequência principal será executada
-### End
-Finaliza a sequência ativa (se houver)
-
-```csharp
-public void End()
+public void Begin();
 ```
-#### Observações
-Se não houver sequência ativa, este método não faz nada
-# Exemplos
 
-```csharp
-// Exemplo 1: Sequência ramificada baseada em uma condição simples
-var mainSequence = new CustomSequence(() => Console.WriteLine("Executando sequência principal"));
-var altSequence = new CustomSequence(() => Console.WriteLine("Executando sequência alternativa"));
+### End()
+Calls the [End()](ISequence#end) method of the running [ISequence](ISequence).
 
-bool condition = true;
-var branchedSequence = new BranchedSequence(mainSequence, altSequence, () => condition);
-
-branchedSequence.OnFinished += () => Console.WriteLine("Sequência ramificada finalizada");
-branchedSequence.Begin(); // Executa a sequência principal
-
-// Exemplo 2: Condição baseada em estado do jogo
-var player = new Player { Health = 50 };
-var healSequence = new CustomSequence(() => Console.WriteLine("Curando jogador"));
-var attackSequence = new CustomSequence(() => Console.WriteLine("Atacando inimigo"));
-
-var branchedCombat = new BranchedSequence(
-    healSequence, 
-    attackSequence, 
-    () => player.Health < 30
-);
-
-branchedCombat.Begin(); // Executa a sequência de ataque pois Health (50) >= 30
-
-// Exemplo 3: Condição complexa
-var hasKey = false;
-var hasWeapon = true;
-var openDoorSequence = new CustomSequence(() => Console.WriteLine("Abrindo porta com chave"));
-var breakDoorSequence = new CustomSequence(() => Console.WriteLine("Arrombando porta"));
-
-var doorSequence = new BranchedSequence(
-    openDoorSequence,
-    breakDoorSequence,
-    () => hasKey && hasWeapon // Só abre com chave se também tiver arma (exemplo de condição)
-);
-
-doorSequence.Begin(); // Executa a sequência de arrombar pois hasKey é false
-
-// Exemplo 4: Finalizando a sequência ramificada
-var longMainSequence = new CustomSequence(() => {
-    Console.WriteLine("Iniciando sequência longa...");
-    // Simula uma sequência longa
-    Thread.Sleep(1000);
-});
-var shortAltSequence = new CustomSequence(() => Console.WriteLine("Sequência curta"));
-
-var branched = new BranchedSequence(longMainSequence, shortAltSequence, () => false);
-branched.Begin(); // Executa a sequência curta
-
-// Em algum momento, se quisermos finalizar a sequência ativa manualmente
-// branched.End(); // Iria finalizar a sequência curta, se ainda estiver em execução
+```
+public void End();
 ```
