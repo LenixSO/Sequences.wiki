@@ -35,7 +35,7 @@ Represents a sequence that branches between two different sequences (main and al
 ### BranchedSequence(ISequence, ISequence, Func\<bool\>)
 Initializes a new instance of the BranchedSequence class with specified main sequence, alternative sequence, and branching condition.
 
-`public BranchedSequence(ISequence main, ISequence alt, Func<bool> contidion)`
+`public BranchedSequence(ISequence main, ISequence alt, Func<bool> condition)`
 
 #### Parameters
 
@@ -47,7 +47,7 @@ The [ISequence](ISequence) executed if the *condition* returns true.
 
 The [ISequence](ISequence) executed if the *condition* returns false.
 
-> contidion => Func\<bool>
+> condition => Func\<bool>
 
 The condition delegate that determines which sequence to execute.
 
@@ -67,7 +67,7 @@ A flag that indicates if the sequence is currently running or not; i.e. if the [
 
 ## Events
 ### OnFinished
-Event triggered after the running [ISequences](ISequence) have triggered their [OnFinished](ISequence#onfinished) event.
+Event triggered after the running [ISequence](ISequence) have triggered their [OnFinished](ISequence#onfinished) event.
 
 ```
 public event Action OnFinished;
