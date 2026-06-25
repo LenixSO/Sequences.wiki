@@ -1,26 +1,38 @@
-Implementa: ()
-# Descrição
-Representa uma sequência que executa uma sequência principal e então automaticamente inicia uma sequência de acompanhamento após a conclusão. A sequência principal é executada primeiro, e quando termina, a sequência de acompanhamento começa automaticamente.
-# Parâmetros
-## Construtores
+*Implements [ISequence](ISequence)*
 
-| Construtor                                | Descrição                                                                                                              |
-| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| [FollowUpSequence(ISequence,ISequence)]() | Inicializa uma nova instância da classe FollowUpSequence com as sequências principal e de acompanhamento especificadas |
-## Eventos
+# Description
+Represents a sequence that executes a main sequence, and when that sequence triggers its [OnFinished](ISequence#onfinished) callback, it [begins](ISequence#begin) a follow-up sequence and triggers its own [OnFinished](#onfinished) callback.
 
-| Evento         | Descrição                                                                                                   |
-| -------------- | ----------------------------------------------------------------------------------------------------------- |
-| [OnFinished]() | Ocorre quando a sequência principal termina sua execução, logo antes da sequência de acompanhamento começar |
+# Parameters
+## Constructors
+
+| Construtor | Description |
+| :- | :- |
+| [FollowUpSequence(ISequence, ISequence)](#followupsequenceisequence-isequence) | Initializes a new instance of the FollowUpSequence class with the specified main and follow-up sequences. |
+
+## Properties
+
+| Property | Description |
+| :- | :- |
+| [name](#name) | The name of the sequence. |
+| [running](#running) | Is the sequence currently running? |
+
+## Events
+
+| Event | Description |
+| :- | :- |
+| [OnFinished](#onfinished) | Event triggered when the sequence finishes. |
+
 ## Métodos
 
-| Método    | Descrição                                                                                                                                   |
-| --------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Begin]() | Inicia a execução da sequência principal. A sequência de acompanhamento começará automaticamente quando a sequência principal for concluída |
-| [End]()   | Finaliza tanto a sequência principal quanto a sequência de acompanhamento, parando a execução de ambas                                      |
-# Detalhes
-## Construtores
-### FollowUpSequence(ISequence,ISequence)
+| Method | Description |
+| :- | :- |
+| [Begin()](#begin) | Begins execution of the main sequence. The follow-up sequence will automatically start when the main sequence completes. |
+| [End()](#end) | Forcefully ends running sequence, bypassing its normal finish procedure. |
+
+# Details
+## Constructors
+### FollowUpSequence(ISequence, ISequence)
 Inicializa uma nova instância da classe FollowUpSequence com as sequências principal e de acompanhamento especificadas
 
 ```csharp
