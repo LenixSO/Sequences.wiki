@@ -1,6 +1,7 @@
 *Implements [ISequence](ISequence)*
 
 # Description
+<<<<<<< HEAD
 Represents a sequence that executes a main sequence and then automatically begins a follow-up sequence upon completion.
 The main sequence is executed first, and when it finishes, the follow-up sequence begins automatically.
 
@@ -34,6 +35,40 @@ The main sequence is executed first, and when it finishes, the follow-up sequenc
 # Detalhes
 ## Construtores
 ### FollowUpSequence(ISequence,ISequence)
+=======
+Represents a sequence that executes a main sequence, and when that sequence triggers its [OnFinished](ISequence#onfinished) callback, it [begins](ISequence#begin) a follow-up sequence and triggers its own [OnFinished](#onfinished) callback.
+
+# Parameters
+## Constructors
+
+| Construtor | Description |
+| :- | :- |
+| [FollowUpSequence(ISequence, ISequence)](#followupsequenceisequence-isequence) | Initializes a new instance of the FollowUpSequence class with the specified main and follow-up sequences. |
+
+## Properties
+
+| Property | Description |
+| :- | :- |
+| [name](#name) | The name of the sequence. |
+| [running](#running) | Is the sequence currently running? |
+
+## Events
+
+| Event | Description |
+| :- | :- |
+| [OnFinished](#onfinished) | Event triggered when the sequence finishes. |
+
+## Métodos
+
+| Method | Description |
+| :- | :- |
+| [Begin()](#begin) | Begins execution of the main sequence. The follow-up sequence will automatically start when the main sequence completes. |
+| [End()](#end) | Forcefully ends running sequence, bypassing its normal finish procedure. |
+
+# Details
+## Constructors
+### FollowUpSequence(ISequence, ISequence)
+>>>>>>> c94f3d897491f6a528133d60fa40e96860b652b5
 Inicializa uma nova instância da classe FollowUpSequence com as sequências principal e de acompanhamento especificadas
 
 ```csharp
