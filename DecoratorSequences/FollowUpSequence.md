@@ -48,6 +48,17 @@ The main sequence to execute first.
 
 The sequence to execute immediately after the main sequence finishes.
 
+## Properties
+### name
+The name of the sequence.
+
+`public string name { get; set; }`
+
+### running
+A flag that indicates if the sequence is currently running or not; i.e. if the [Begin()](#begin) method has been called and [OnFinished](#onfinished) event hasn't been invoked since last [Begin()](#begin) call.
+
+`public bool running { get; }`
+
 ## Events
 ### OnFinished
 Triggered when the main sequence finishes its operations, right before the follow-up sequence begins.
