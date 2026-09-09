@@ -1,12 +1,12 @@
 *Implements [ISequence](ISequence)*
 
 # Description
-Represents a sequence that executes a main sequence, and when that sequence triggers its [OnFinished](ISequence#onfinished) callback, it [begins](ISequence#begin) a follow-up sequence and triggers its own [OnFinished](#onfinished) callback.
+Represents a sequence that executes a main sequence, and when that sequence triggers its [OnFinished](ISequence#onfinished) callback, it triggers its own [OnFinished](#onfinished) callback and [begins](ISequence#begin) a follow-up sequence.
 
 # Parameters
 ## Constructors
 
-| Construtor | Description |
+| Constructor | Description |
 | :- | :- |
 | [FollowUpSequence(ISequence, ISequence)](#followupsequenceisequence-isequence) | Initializes a new instance of the FollowUpSequence class with the specified main and follow-up sequences. |
 
@@ -28,7 +28,7 @@ Represents a sequence that executes a main sequence, and when that sequence trig
 | Method | Description |
 | :- | :- |
 | [Begin()](#begin) | Begins execution of the main sequence. The follow-up sequence will automatically start when the main sequence completes. |
-| [End()](#end) | Forcefully ends running sequence, bypassing its normal finish procedure. |
+| [End()](#end) | Forcefully ends the running sequence, bypassing its normal finish procedure. |
 
 # Details
 ## Constructors
@@ -50,7 +50,7 @@ The sequence to execute immediately after the main sequence finishes.
 
 ## Events
 ### OnFinished
-Triggered when the main sequence finishes its operations, right before the followUp sequence begins.
+Triggered when the main sequence finishes its operations, right before the follow-up sequence begins.
 
 ```csharp
 public event Action OnFinished;
@@ -65,11 +65,11 @@ public void Begin()
 ```
 
 ### End
-Forcefully ends running sequence, bypassing its normal finish procedure.
+Forcefully ends the running sequence, bypassing its normal finish procedure.
 
 ```csharp
 public void End()
 ```
 
 #### Remarks
-This method will also call End on the followUp sequence after the main sequence end.
+This method will also call [End()](ISequence#end) on the follow-up sequence after the main sequence ends.
