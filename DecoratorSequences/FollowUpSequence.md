@@ -23,7 +23,7 @@ Represents a sequence that executes a main sequence, and when that sequence trig
 | :- | :- |
 | [OnFinished](#onfinished) | Event triggered when the sequence finishes. |
 
-## Métodos
+## Methods
 
 | Method | Description |
 | :- | :- |
@@ -33,82 +33,43 @@ Represents a sequence that executes a main sequence, and when that sequence trig
 # Details
 ## Constructors
 ### FollowUpSequence(ISequence, ISequence)
-Inicializa uma nova instância da classe FollowUpSequence com as sequências principal e de acompanhamento especificadas
+Initializes a new instance of the FollowUpSequence class with the specified main and follow-up sequences.
 
 ```csharp
 public FollowUpSequence(ISequence mainSequence, ISequence followUpSequence)
 ```
-#### Parâmetros
+#### Parameters
 
 > mainSequence => ISequence
 
-A sequência principal a ser executada primeiro
+The main sequence to execute first.
 
 > followUpSequence => ISequence
 
-A sequência a ser executada imediatamente após o término da sequência principal
-## Eventos
+The sequence to execute immediately after the main sequence finishes.
+
+## Events
 ### OnFinished
-Ocorre quando a sequência principal termina sua execução, logo antes da sequência de acompanhamento começar
+Triggered when the main sequence finishes its operations, right before the followUp sequence begins.
 
 ```csharp
 public event Action OnFinished;
 ```
-## Métodos
+
+## Methods
 ### Begin
-Inicia a execução da sequência principal. A sequência de acompanhamento começará automaticamente quando a sequência principal for concluída
+Begins execution of the main sequence. The follow-up sequence will automatically start when the main sequence completes.
 
 ```csharp
 public void Begin()
 ```
+
 ### End
-Finaliza tanto a sequência principal quanto a sequência de acompanhamento, parando a execução de ambas
+Forcefully ends running sequence, bypassing its normal finish procedure.
 
 ```csharp
 public void End()
 ```
-#### Observações
-Este método chama o método End em ambas as sequências, principal e de acompanhamento
 
-# Exemplos
-
-```csharp
-// Exemplo 1: Sequência de seguimento simples
-var mainSequence = new CustomSequence(() => Console.WriteLine("Sequência principal"));
-var followUpSequence = new CustomSequence(() => Console.WriteLine("Sequência de acompanhamento"));
-
-var followUp = new FollowUpSequence(mainSequence, followUpSequence);
-followUp.OnFinished += () => Console.WriteLine("Sequência principal terminou, iniciando acompanhamento...");
-followUp.Begin();
-
-// Exemplo 2: Múltiplas sequências em cadeia
-var first = new CustomSequence(() => Console.WriteLine("Primeira tarefa"));
-var second = new CustomSequence(() => Console.WriteLine("Segunda tarefa"));
-var third = new CustomSequence(() => Console.WriteLine("Terceira tarefa"));
-
-var firstFollowUp = new FollowUpSequence(first, second);
-var secondFollowUp = new FollowUpSequence(firstFollowUp, third);
-
-secondFollowUp.Begin(); // Executa first, then second, then third
-
-// Exemplo 3: Finalizando uma sequência de seguimento
-var longMain = new CustomSequence(() => {
-    Console.WriteLine("Iniciando tarefa longa...");
-    // Simula trabalho longo
-    Thread.Sleep(2000);
-});
-var quickFollowUp = new CustomSequence(() => Console.WriteLine("Tarefa rápida"));
-
-var longFollowUp = new FollowUpSequence(longMain, quickFollowUp);
-longFollowUp.Begin();
-
-// Se necessário, podemos finalizar ambas as sequências
-// longFollowUp.End(); // Isso para a sequência longa (se ainda estiver em execução) e a sequência rápida
-
-// Exemplo 4: Sequência com setup seguida de ação principal
-var setupSequence = new CustomSequence(() => Console.WriteLine("Preparando ambiente..."));
-var mainActionSequence = new CustomSequence(() => Console.WriteLine("Executando ação principal"));
-
-var setupThenMain = new FollowUpSequence(setupSequence, mainActionSequence);
-setupThenMain.Begin(); // Executa o setup primeiro, depois a ação principal automaticamente
-```
+#### Remarks
+This method will also call End on the followUp sequence after the main sequence end.
