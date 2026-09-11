@@ -1,108 +1,84 @@
-Implementa: ()
-# Descrição
-Uma sequência que executa outra sequência após realizar uma ação de configuração inicial.
-# Parâmetros
-## Construtores
+*Implements [ISequence](ISequence)*
 
-| Construtor                               | Descrição                                                                                                     |
-| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| [SequenceWithSetup(Action, ISequence)]() | Inicializa uma sequência que primeiro executará a ação de configuração e depois iniciará a sequência aninhada |
-## Eventos
+# Description
+A sequence that runs another sequence after performing an initial setup action.
 
-| Evento         | Descrição                                       |
-| -------------- | ----------------------------------------------- |
-| [OnFinished]() | Evento acionado quando a sequência é finalizada |
-## Métodos
+# Parameters
+## Constructors
 
-| Método      | Descrição                                                                                             |
-| ----------- | ----------------------------------------------------------------------------------------------------- |
-| [Begin()]() | Inicia a sequência executando primeiro a ação de configuração e depois iniciando a sequência aninhada |
-| [End()]()   | Finaliza a sequência aninhada invocando seu método de fim                                             |
-# Detalhes
-## Construtores
-### SequenceWithSetup(Action,ISequence)
-Inicializa uma sequência que primeiro executará a ação de configuração e depois iniciará a sequência aninhada
+| Constructor | Description |
+| :- | :- |
+| [SetupSequence(Action,ISequence)](#setupsequenceactionisequence) | Initializes a sequence that will first perform the setup action, then begin the nested sequence. |
+
+## Properties
+
+| Property | Description |
+| :- | :- |
+| [name](#name) | The name of the sequence. |
+| [running](#running) | Is the sequence currently running? |
+
+## Events
+
+| Event | Description |
+| :- | :- |
+| [OnFinished](#onfinished) | Event triggered when the nested sequence finishes. |
+
+## Methods
+
+| Method | Description |
+| :- | :- |
+| [Begin()](#begin) | Begins the sequence. |
+| [End()](#end) | Ends the nested sequence by invoking its end method.
+ |
+
+# Details
+## Constructors
+### SetupSequence(Action,ISequence)
+Initializes a sequence that will first perform the setup action, then begin the nested sequence.
 
 ```csharp
-public SequenceWithSetup(Action setup, ISequence sequence)
+public SetupSequence(Action setup, ISequence sequence)
 ```
-#### Parâmetros
+#### Parameters
 
 > setup => Action
 
-A ação de configuração a ser executada antes da sequência começar
+The setup action to perform before the sequence begins.
 
 > sequence => ISequence
 
-A sequência que será executada após a configuração estar completa
-## Propriedades
-## Eventos
-### OnFinished
-Evento acionado quando a sequência é finalizada
+The sequence that will run after the setup is complete.
 
-```csharp
+## Properties
+### name
+The name of the sequence.
+
+`public string name { get; set; }`
+
+### running
+A flag that indicates if the sequence is currently running or not; i.e. if the [Begin()](#begin) method has been called and [OnFinished](#onfinished) event hasn't been invoked since last [Begin()](#begin) call.
+
+`public bool running { get; }`
+
+## Events
+### OnFinished
+Event triggered when the nested sequence finishes.
+
+```
 public event Action OnFinished;
 ```
-## Métodos
-### Begin
-Inicia a sequência executando primeiro a ação de configuração e depois iniciando a sequência aninhada
+
+## Methods
+### Begin()
+Begins the sequence by first running the setup action and then starting the nested sequence.
 
 ```csharp
 public void Begin()
 ```
-#### Observações
-Primeiro executa a ação de configuração e depois chama o método Begin da sequência aninhada
-### End
-Finaliza a sequência aninhada invocando seu método de fim
+
+### End()
+Ends the nested sequence by invoking its end method.
 
 ```csharp
 public void End()
-```
-#### Observações
-Este método chama o método End da sequência aninhada
-# Exemplos
-
-```csharp
-// Exemplo 1: Sequência com configuração básica
-var mainSequence = new CustomSequence(() => {
-    Console.WriteLine("Executando sequência principal");
-});
-
-var setupSequence = new SequenceWithSetup(
-    () => Console.WriteLine("Preparando ambiente..."), // Ação de setup
-    mainSequence                                        // Sequência principal
-);
-
-setupSequence.OnFinished += () => Console.WriteLine("Todas as sequências finalizadas");
-setupSequence.Begin();
-
-// Exemplo 2: Múltiplas sequências com setup
-var firstSequence = new CustomSequence(() => Console.WriteLine("Primeira tarefa"));
-var secondSequence = new CustomSequence(() => Console.WriteLine("Segunda tarefa"));
-
-var setupForFirst = new SequenceWithSetup(
-    () => Console.WriteLine("Configurando para primeira tarefa"),
-    firstSequence
-);
-
-var setupForSecond = new SequenceWithSetup(
-    () => Console.WriteLine("Configurando para segunda tarefa"),
-    secondSequence
-);
-
-// Exemplo 3: Setup com validação
-var validationSequence = new SequenceWithSetup(
-    () => {
-        if (!File.Exists("config.txt"))
-            throw new FileNotFoundException("Arquivo de configuração não encontrado");
-        Console.WriteLine("Configuração validada");
-    },
-    new CustomSequence(() => Console.WriteLine("Processando dados..."))
-);
-
-try {
-    validationSequence.Begin();
-} catch (FileNotFoundException ex) {
-    Console.WriteLine($"Erro: {ex.Message}");
-}
 ```
