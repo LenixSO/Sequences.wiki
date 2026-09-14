@@ -16,7 +16,7 @@ Manages a list of [ISequences](ISequence), running them one after the other and 
 | :- | :- |
 | [name](#name) | The name of the sequence. |
 | [running](#running) | Is the sequence currently running? |
-| [count](#count) | The current amount of [ISequence](ISequence) it contains. |
+| [count](#count) | The current number of [ISequence](ISequence) it contains. |
 | [currentSequence](#currentSequence) | The currently running [ISequence](ISequence). |
 | [this\[int\]](#thisint) | Gets or sets the [ISequence](ISequence) at the specified index. |
 
@@ -68,7 +68,7 @@ A flag that indicates if the sequence is currently running or not; i.e. if the [
 `public bool running { get; }`
 
 ### count
-The current amount of [ISequence](ISequence) it contains.
+The current number of [ISequence](ISequence) it contains.
 
 `public int count { get; }`
 

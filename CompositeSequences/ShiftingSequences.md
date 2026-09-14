@@ -14,7 +14,7 @@ Runs one of its child sequences each time [Begin()](#begin) is called, cycling t
 | :- | :- |
 | [name](#name) | The name of the sequence. |
 | [running](#running) | Is the sequence currently running? |
-| [count](#count) | The current amount of [ISequence](ISequence) it contains. |
+| [count](#count) | The current number of [ISequence](ISequence) it contains. |
 | [currentSequence](#currentSequence) | The currently running [ISequence](ISequence), or the next one to be executed. |
 | [this\[int\]](#thisint) | Gets or sets the [ISequence](ISequence) at the specified index. |
 
@@ -40,7 +40,7 @@ Runs one of its child sequences each time [Begin()](#begin) is called, cycling t
 ### ShiftingSequences(params ISequence[])
 Initializes a new instance with the specified sequences.
 
-`public QueuedSequences(params ISequence[] sequences)`
+`public ShiftingSequences(params ISequence[] sequences)`
 
 #### Parameters
 
@@ -60,7 +60,7 @@ A flag that indicates if the sequence is currently running or not; i.e. if the [
 `public bool running { get; }`
 
 ### count
-The current amount of [ISequence](ISequence) it contains.
+The current number of [ISequence](ISequence) it contains.
 
 `public int count { get; }`
 
@@ -70,7 +70,7 @@ The currently running [ISequence](ISequence).
 `public ISequence currentSequence { get; }`
 
 #### Remarks
-If [running](#running) is *false*, it will point to the next [ISequence](ISequence) that will be executed when [Begin()](#begin) is called.
+If [running](#running) is *false*, it will point to the next [ISequence](ISequence) in the round-robin order that will be executed when [Begin()](#begin) is called.
 
 If there's no [ISequence](ISequence) on the list, it will return null.
  
@@ -84,7 +84,7 @@ If the index being set is higher or equal to [count](#count), the value will be 
 
 ## Events
 ### OnFinished
-Event triggered after the [currentSequence](#currentSequence) its [OnFinished](ISequence#onfinished) event.
+Event triggered after the [currentSequence](#currentSequence) has triggered its [OnFinished](#onfinished) event.
 
 ```
 public event Action OnFinished;
@@ -173,7 +173,7 @@ The [ISequence](ISequence) being verified.
 The zero-based index of the last occurrence of the *sequence* if found; otherwise, -1.
 
 ### Begin()
-Begins the [currentSequence](#currentSequence), triggering [OnFinished](#onfinished) once the `currentSequence` finishes.
+Begins the [currentSequence](#currentSequence), triggering [OnFinished](#onfinished) once it finishes.
 
 ```
 public void Begin();
@@ -185,8 +185,11 @@ If [running](#running) is true, nothing happens.
 If there's no [ISequence](ISequence) on the list, [OnFinished](#onfinished) callback is triggered immediately.
 
 ### End()
-Calls the [End()](ISequence#end) method of the [currentSequence](#currentsequence).
+Calls the [End()](ISequence#end) method of the [currentSequence](#currentSequence).
 
 ```
 public void End();
 ```
+
+#### Remarks
+If [running](#running) is *false*, nothing happens.
