@@ -1,14 +1,14 @@
 *Implements [ISequence](ISequence)*
 
 # Description
-Wraps a [ISequence](ISequence), triggering a callback for when [Begin()](#begin) and [End()](#end) is called.
+Wraps a [ISequence](ISequence), triggering a callback when [Begin()](#begin) and [End()](#end) are called.
 
 # Parameters
 ## Constructors
 
 | Constructor | Description |
 | :- | :- |
-| [ObserverSequence(ISequence, Action, Action)](#observersequencesisequence-action-action) | Initializes a new instance with the specified begin and/or end callbacks. |
+| [ObserverSequence(ISequence, Action, Action)](#observersequencesisequence-action-action) | Initializes a new instance with the specified begin and/or end callbacks; both callbacks are optional. |
 
 ## Properties
 
@@ -37,13 +37,13 @@ Wraps a [ISequence](ISequence), triggering a callback for when [Begin()](#begin)
 ### ObserverSequence(ISequence, Action, Action)
 Initializes a new instance with the specified begin and/or end callbacks.
 
-`public QueuedSequences(ISequence sequence, Action onBeginCall = null, Action onEndCall = null)`
+`public ObserverSequence(ISequence sequence, Action onBeginCall = null, Action onEndCall = null)`
 
 #### Parameters
 
-> sequences => [ISequence](ISequence)
+> sequence => [ISequence](ISequence)
 
-The child sequence.
+The sequence this observer wraps.
 
 > onBeginCall => Action
 
@@ -60,7 +60,7 @@ The name of the sequence.
 `public string name { get; set; }`
 
 ### running
-A flag that indicates if the sequence is currently running or not; i.e. if the [Begin()](#begin) method has been called and [OnFinished](#onfinished) event hasn't been invoked since last [Begin()](#begin) call.
+A flag that indicates if the sequence is currently running; i.e., [Begin()](#begin) method has been called and [OnFinished](#onfinished) event hasn't been invoked since the last [Begin()](#begin) call.
 
 `public bool running { get; }`
 
@@ -73,7 +73,7 @@ public event Action OnBeginCall;
 ```
 
 #### Remarks
-This event is triggered right before [Begin()](#begin) is called on the child sequence, to avoid confusion on cases where the child sequence ends immediately, which would cause [OnFinished](#onfinished) to trigger before this callback is triggeded.
+This event is triggered right before [Begin()](#begin) is called on the child sequence, to avoid confusion in cases where the child sequence ends immediately, which would cause [OnFinished](#onfinished) to trigger before this callback is triggered.
  
 ### OnEndCall
 Event triggered when [End()](#end) is called.
@@ -83,10 +83,10 @@ public event Action OnEndCall;
 ```
 
 #### Remarks
-This event is triggered right before [End()](#end) is called on the child sequence, to avoid confusion on cases where the child sequence ends immediately, which would cause [OnFinished](#onfinished) to trigger before this callback is triggeded.
+This event is triggered right before [End()](#end) is called on the child sequence, to avoid confusion in cases where the child sequence ends immediately, which would cause [OnFinished](#onfinished) to trigger before this callback is triggered.
  
 ### OnFinished
-Event triggered after the last [ISequence](ISequence) of the list has triggered its [OnFinished](ISequence#onfinished) event.
+Event triggered after the child sequence has triggered its [OnFinished](ISequence#onfinished) event.
 
 ```
 public event Action OnFinished;
