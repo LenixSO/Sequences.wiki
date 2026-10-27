@@ -23,7 +23,7 @@ Represents a sequence of events that can be started and ended manually.
 | [End()](#end) | Forcefully ends the sequence, bypassing the normal finish procedure. |
 
 # Details
-## Fields
+## Properties
 ### name
 The name of the sequence.
 
@@ -52,7 +52,7 @@ Begins the sequence operations.
 ### End()
 Ends the sequence operations.
 
-`public void End()`
+`public void End();`
 
 #### Remarks
-Whether the sequence operations ends immediately or some time after this method is called depends on the implementation; if you want to do something only after the sequence ends, it is safer to subscribe to the [OnFinished](#onfinished) event.
+Whether the sequence operation ends immediately or some time after this method is called depends on the implementation; if you want to do something only after the sequence ends, it is safer to subscribe to the [OnFinished](#onfinished) event.
